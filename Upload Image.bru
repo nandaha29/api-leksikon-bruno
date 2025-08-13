@@ -1,0 +1,27 @@
+meta {
+  name: Upload Image
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/users/:id/image
+  body: multipartForm
+  auth: inherit
+}
+
+params:path {
+  id: 1
+}
+
+body:multipart-form {
+  image: @file(C:\Users\mefie\OneDrive\Pictures\Screenshots\Screenshot 2025-06-29 165250.png)
+}
+
+body:file {
+  file: @file(C:\Users\mefie\OneDrive\Pictures\Screenshots\Screenshot 2025-06-29 165250.png) @contentType(image/png)
+}
+
+settings {
+  encodeUrl: true
+}
